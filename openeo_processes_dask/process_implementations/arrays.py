@@ -425,10 +425,10 @@ def array_interpolate_linear(data: ArrayLike, axis=None, dim_labels=None):
         x = np.arange(size)
     # np.interp needs increasing x values, but e.g. y labels are often decreasing.
     x = np.asarray(x, dtype=float)
-    steps = np.diff(x)
-    if (steps < 0).all():
+    is_decreasing = np.diff(x) < 0
+    if is_decreasing.all():
         x = -x
-    elif (steps < 0).any():
+    elif is_decreasing.any():
         x = np.arange(size)
 
     def interp(data):
